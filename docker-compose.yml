@@ -1,0 +1,17 @@
+version: "3.9"
+
+services:
+  jobtrackr:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      # Persists the SQLite database between container restarts
+      - jobtrackr_data:/app/data
+    environment:
+      - DATABASE_URL=sqlite:////app/data/jobtrackr.db
+      - PORT=8000
+    restart: unless-stopped
+
+volumes:
+  jobtrackr_data:
